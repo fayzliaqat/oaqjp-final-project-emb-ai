@@ -3,7 +3,7 @@
 import requests
 
 WATSON_URL = (
-    "https://sn-watson-nlp.labs.cognitiveclass.ai/v1/"
+    "https://sn-watson-emotion.labs.skills.network/v1/"
     "watson.runtime.nlp.v1/NlpService/EmotionPredict"
 )
 
@@ -26,6 +26,9 @@ def emotion_detector(text):
             timeout=30,
         )
     except requests.RequestException:
+        return {"anger": None, "disgust": None, "fear": None,
+                "joy": None, "sadness": None, "dominant_emotion": None}
+    if response.status_code == 400:
         return {"anger": None, "disgust": None, "fear": None,
                 "joy": None, "sadness": None, "dominant_emotion": None}
     if response.status_code != 200:
